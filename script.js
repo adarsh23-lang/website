@@ -6,8 +6,16 @@
 (() => {
   'use strict';
 
-  const TOTAL_SCREENS = 6;
+  const TOTAL_SCREENS = 7;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const CAKE_MESSAGE_TEXT = `Another year, another journey around the sun.
+
+May this year bring you beautiful surprises, countless reasons to smile, new places to explore, wonderful people to meet, and memories worth keeping.
+
+Keep dreaming, keep exploring, and never lose your curiosity about this enormous world.
+
+Happy Birthday, Ahana! ✨`;
 
   const LETTER_TEXT = `Dear Ahana,
 
@@ -54,12 +62,25 @@ Keep smiling, keep exploring, and keep collecting beautiful memories.
   const wishFloatingMsg = document.getElementById('wish-floating-msg');
   const wishCounter = document.getElementById('wish-counter');
 
-  // Screen 5 (World Map) elements
+  // Screen 5 (Birthday Cake) elements
+  const cakeStage = document.getElementById('cake-stage');
+  const cakeIllustration = document.getElementById('cake-illustration');
+  const cakeSparkleBurst = document.getElementById('cake-sparkle-burst');
+  const blowCandlesBtn = document.getElementById('blow-candles-btn');
+  const cakeActionWrap = document.getElementById('cake-action-wrap');
+  const cakeCelebrationNote = document.getElementById('cake-celebration-note');
+  const cakeMessageCard = document.getElementById('cake-message-card');
+  const cakeMessageBody = document.getElementById('cake-message-body');
+  const cakeTypingCursor = document.getElementById('cake-typing-cursor');
+  const skipCakeTypingBtn = document.getElementById('skip-cake-typing-btn');
+  const cakeContinueBtn = document.getElementById('cake-continue-btn');
+
+  // Screen 6 (World Map) elements
   const mapPins = Array.from(document.querySelectorAll('.map-pin'));
   const mapReadoutTag = document.getElementById('map-readout-tag');
   const mapReadoutMsg = document.getElementById('map-readout-msg');
 
-  // Screen 6 (Final Letter) elements
+  // Screen 7 (Final Letter) elements
   const letterBody = document.getElementById('letter-body');
   const typingCursor = document.getElementById('typing-cursor');
   const skipTypingBtn = document.getElementById('skip-typing-btn');
@@ -70,6 +91,9 @@ Keep smiling, keep exploring, and keep collecting beautiful memories.
   let currentScreen = 1;
   const visitedScreens = new Set([1]);
   let wishCount = 0;
+  let cakeBlownOut = false;
+  let cakeTimer = null;
+  let cakeBlowTimer = null;
   let letterTimer = null;
   let letterTyped = false;
 
@@ -108,7 +132,7 @@ Keep smiling, keep exploring, and keep collecting beautiful memories.
 
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
 
-    if (nextNum === 6 && !letterTyped) {
+    if (nextNum === 7 && !letterTyped) {
       startLetterTyping();
     }
   }
@@ -153,6 +177,7 @@ Keep smiling, keep exploring, and keep collecting beautiful memories.
       card.setAttribute('aria-expanded', 'false');
     });
     resetWishState();
+    resetCakeState();
     letterTyped = false;
     if (letterTimer) {
       clearTimeout(letterTimer);
@@ -236,7 +261,151 @@ Keep smiling, keep exploring, and keep collecting beautiful memories.
   });
 
   /* ------------------------------------------------------------------------
-     Screen 5: Interactive World Map
+     Screen 5: Interactive Birthday Cake
+     ------------------------------------------------------------------------ */
+  function spawnCakeSparkles() {
+    if (prefersReducedMotion) return;
+    cakeSparkleBurst.innerHTML = '';
+    const count = 24;
+    for (let i = 0; i < count; i += 1) {
+      const dot = document.createElement('span');
+      dot.className = 'cake-sparkle-particle';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+      const dist = 62 + Math.random() * 75;
+      dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+      dot.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+      dot.style.background = i % 3 === 0 ? '#f4b6c2' : i % 2 === 0 ? '#c4b5fd' : '#fde68a';
+      cakeSparkleBurst.appendChild(dot);
+    }
+  }
+
+  function playOptionalCelebrationChime() {
+    // Only chime if the visitor explicitly turned music on (never autoplay)
+    if (!isPlayingMusic) return;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!audioCtx) {
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, idx) => {
+      const startAt = audioCtx.currentTime + idx * 0.11;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startAt);
+      gain.gain.setValueAtTime(0.0001, startAt);
+      gain.gain.exponentialRampToValueAtTime(0.04, startAt + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 1.1);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startAt);
+      osc.stop(startAt + 1.15);
+    });
+  }
+
+  function finishCakeMessageImmediately() {
+    if (cakeTimer) {
+      clearTimeout(cakeTimer);
+      cakeTimer = null;
+    }
+    cakeMessageBody.textContent = CAKE_MESSAGE_TEXT;
+    cakeTypingCursor.classList.add('is-done');
+    skipCakeTypingBtn.hidden = true;
+    cakeContinueBtn.hidden = false;
+  }
+
+  function startCakeMessageTyping() {
+    cakeMessageCard.hidden = false;
+    if (prefersReducedMotion) {
+      finishCakeMessageImmediately();
+      return;
+    }
+
+    cakeMessageBody.textContent = '';
+    cakeTypingCursor.classList.remove('is-done');
+    skipCakeTypingBtn.hidden = false;
+    cakeContinueBtn.hidden = false;
+
+    let idx = 0;
+    function step() {
+      if (idx >= CAKE_MESSAGE_TEXT.length) {
+        finishCakeMessageImmediately();
+        return;
+      }
+      const ch = CAKE_MESSAGE_TEXT[idx];
+      cakeMessageBody.textContent += ch;
+      idx += 1;
+
+      let delay = 20;
+      if (ch === '\n') delay = 95;
+      else if (ch === '.' || ch === '!' || ch === '?') delay = 105;
+      else if (ch === ',') delay = 55;
+
+      cakeTimer = setTimeout(step, delay);
+    }
+
+    step();
+  }
+
+  function resetCakeState() {
+    cakeBlownOut = false;
+    if (cakeBlowTimer) {
+      clearTimeout(cakeBlowTimer);
+      cakeBlowTimer = null;
+    }
+    if (cakeTimer) {
+      clearTimeout(cakeTimer);
+      cakeTimer = null;
+    }
+    cakeStage.classList.remove('is-celebrating');
+    cakeIllustration.classList.remove('is-blowing', 'is-extinguished');
+    cakeSparkleBurst.innerHTML = '';
+    blowCandlesBtn.disabled = false;
+    cakeActionWrap.hidden = false;
+    cakeCelebrationNote.hidden = true;
+    cakeMessageCard.hidden = true;
+    cakeMessageBody.textContent = '';
+    cakeTypingCursor.classList.remove('is-done');
+    skipCakeTypingBtn.hidden = false;
+    cakeContinueBtn.hidden = true;
+  }
+
+  blowCandlesBtn.addEventListener('click', () => {
+    if (cakeBlownOut) return;
+    cakeBlownOut = true;
+    blowCandlesBtn.disabled = true;
+
+    if (prefersReducedMotion) {
+      cakeIllustration.classList.add('is-extinguished');
+      cakeStage.classList.add('is-celebrating');
+      cakeActionWrap.hidden = true;
+      cakeCelebrationNote.hidden = false;
+      startCakeMessageTyping();
+      return;
+    }
+
+    cakeIllustration.classList.add('is-blowing');
+    playOptionalCelebrationChime();
+
+    cakeBlowTimer = setTimeout(() => {
+      cakeIllustration.classList.remove('is-blowing');
+      cakeIllustration.classList.add('is-extinguished');
+      cakeStage.classList.add('is-celebrating');
+      spawnCakeSparkles();
+      cakeActionWrap.hidden = true;
+      cakeCelebrationNote.hidden = false;
+      startCakeMessageTyping();
+    }, 420);
+  });
+
+  skipCakeTypingBtn.addEventListener('click', finishCakeMessageImmediately);
+
+  /* ------------------------------------------------------------------------
+     Screen 6: Interactive World Map
      ------------------------------------------------------------------------ */
   mapPins.forEach((pin) => {
     pin.addEventListener('click', () => {
@@ -248,7 +417,7 @@ Keep smiling, keep exploring, and keep collecting beautiful memories.
   });
 
   /* ------------------------------------------------------------------------
-     Screen 6: Final Letter Typing Animation
+     Screen 7: Final Letter Typing Animation
      ------------------------------------------------------------------------ */
   function finishLetterImmediately() {
     if (letterTimer) {

@@ -39,10 +39,11 @@
           <button type="button" class="progress-dot" data-target="2" aria-label="Screen 2: A Little Beginning" title="A Little Beginning"></button>
           <button type="button" class="progress-dot" data-target="3" aria-label="Screen 3: Little Things About You" title="Little Things About You"></button>
           <button type="button" class="progress-dot" data-target="4" aria-label="Screen 4: The 11:11 Wish" title="The 11:11 Wish"></button>
-          <button type="button" class="progress-dot" data-target="5" aria-label="Screen 5: A World Waiting For You" title="A World Waiting For You"></button>
-          <button type="button" class="progress-dot" data-target="6" aria-label="Screen 6: The Final Letter" title="The Final Letter"></button>
+          <button type="button" class="progress-dot" data-target="5" aria-label="Screen 5: Birthday Cake" title="Birthday Cake"></button>
+          <button type="button" class="progress-dot" data-target="6" aria-label="Screen 6: A World Waiting For You" title="A World Waiting For You"></button>
+          <button type="button" class="progress-dot" data-target="7" aria-label="Screen 7: The Final Letter" title="The Final Letter"></button>
         </div>
-        <span class="progress-label" id="progress-label">1 / 6</span>
+        <span class="progress-label" id="progress-label">1 / 7</span>
       </div>
 
       <div class="top-actions">
@@ -285,16 +286,140 @@
         <div class="nav-row">
           <button type="button" class="ghost-btn" data-prev="3">← Back</button>
           <button type="button" class="primary-btn" data-next="5">
-            Explore the World <span class="btn-arrow" aria-hidden="true">→</span>
+            Continue <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 5: A WORLD WAITING FOR YOU -->
-    <section class="screen" id="screen-5" data-screen="5" aria-labelledby="world-heading" hidden>
-      <div class="screen-content wide-content">
+    <!-- SCREEN 5: BIRTHDAY CAKE -->
+    <section class="screen" id="screen-5" data-screen="5" aria-labelledby="cake-heading" hidden>
+      <div class="screen-content cake-content">
         <span class="chapter-tag">Chapter IV</span>
+        <h2 class="section-title" id="cake-heading">
+          Well, what's a birthday without a cake? 🎂
+        </h2>
+        <p class="story-body cake-subtitle">
+          Here's a little something for you, Ahana.
+        </p>
+
+        <div class="cake-stage" id="cake-stage">
+          <!-- Floating Golden Particles & Stars -->
+          <div class="cake-ambient-particles" aria-hidden="true">
+            <span class="cake-particle cp-1">✦</span>
+            <span class="cake-particle cp-2">•</span>
+            <span class="cake-particle cp-3">✦</span>
+            <span class="cake-particle cp-4">•</span>
+            <span class="cake-particle cp-5">✦</span>
+            <span class="cake-particle cp-6">•</span>
+          </div>
+
+          <!-- Celebration Sparkle Burst Container -->
+          <div class="cake-sparkle-burst" id="cake-sparkle-burst" aria-hidden="true"></div>
+
+          <!-- Soft Glow Beneath the Cake -->
+          <div class="cake-under-glow" aria-hidden="true"></div>
+
+          <!-- Three-Layer Pastel Cake & Three Glowing Candles -->
+          <div class="cake-illustration" id="cake-illustration" role="img" aria-label="A three-layer pastel pink, lavender, and cream birthday cake with three lit candles">
+            <!-- Three Candles -->
+            <div class="cake-candles">
+              <div class="cake-candle candle-1">
+                <div class="candle-flame-wrap">
+                  <span class="flame-glow" aria-hidden="true"></span>
+                  <span class="candle-flame" aria-hidden="true"></span>
+                  <span class="candle-smoke" aria-hidden="true"></span>
+                </div>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-body"></span>
+              </div>
+              <div class="cake-candle candle-2">
+                <div class="candle-flame-wrap">
+                  <span class="flame-glow" aria-hidden="true"></span>
+                  <span class="candle-flame" aria-hidden="true"></span>
+                  <span class="candle-smoke" aria-hidden="true"></span>
+                </div>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-body"></span>
+              </div>
+              <div class="cake-candle candle-3">
+                <div class="candle-flame-wrap">
+                  <span class="flame-glow" aria-hidden="true"></span>
+                  <span class="candle-flame" aria-hidden="true"></span>
+                  <span class="candle-smoke" aria-hidden="true"></span>
+                </div>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-body"></span>
+              </div>
+            </div>
+
+            <!-- Top Layer (Cream) -->
+            <div class="cake-tier tier-top">
+              <div class="tier-frosting frosting-top"></div>
+              <div class="tier-pearls" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Middle Layer (Lavender) -->
+            <div class="cake-tier tier-mid">
+              <div class="tier-frosting frosting-mid"></div>
+              <div class="tier-pearls" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Bottom Layer (Pastel Pink) -->
+            <div class="cake-tier tier-base">
+              <div class="tier-frosting frosting-base"></div>
+              <div class="tier-pearls" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <!-- Elegant Pedestal Stand -->
+            <div class="cake-stand" aria-hidden="true">
+              <div class="stand-plate"></div>
+              <div class="stand-stem"></div>
+              <div class="stand-foot"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cake-action-wrap" id="cake-action-wrap">
+          <button type="button" class="primary-btn" id="blow-candles-btn">
+            Make a Birthday Wish ✨
+          </button>
+        </div>
+
+        <div class="cake-celebration-note" id="cake-celebration-note" aria-live="polite" hidden>
+          <span class="celebration-pill">✦ Wish made — candles blown out ✦</span>
+        </div>
+
+        <article class="cake-message-card glass-card" id="cake-message-card" hidden>
+          <div class="letter-toolbar">
+            <span class="letter-stamp">✦ Birthday Wish</span>
+            <button type="button" class="text-link-btn" id="skip-cake-typing-btn">
+              Show full message
+            </button>
+          </div>
+          <div class="letter-body cake-message-body" id="cake-message-body" aria-live="polite"></div>
+          <span class="typing-cursor" id="cake-typing-cursor" aria-hidden="true">|</span>
+        </article>
+
+        <div class="nav-row">
+          <button type="button" class="ghost-btn" data-prev="4">← Back</button>
+          <button type="button" class="primary-btn cake-continue-btn" id="cake-continue-btn" data-next="6" hidden>
+            Continue Exploring <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: A WORLD WAITING FOR YOU -->
+    <section class="screen" id="screen-6" data-screen="6" aria-labelledby="world-heading" hidden>
+      <div class="screen-content wide-content">
+        <span class="chapter-tag">Chapter V</span>
         <h2 class="section-title" id="world-heading">
           For someone whose dream destination is the WORLD...
         </h2>
@@ -412,18 +537,18 @@
         </p>
 
         <div class="nav-row">
-          <button type="button" class="ghost-btn" data-prev="4">← Back</button>
-          <button type="button" class="primary-btn" data-next="6">
+          <button type="button" class="ghost-btn" data-prev="5">← Back</button>
+          <button type="button" class="primary-btn" data-next="7">
             Read Final Letter <span class="btn-arrow" aria-hidden="true">→</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 6: THE FINAL LETTER -->
-    <section class="screen" id="screen-6" data-screen="6" aria-labelledby="letter-heading" hidden>
+    <!-- SCREEN 7: THE FINAL LETTER -->
+    <section class="screen" id="screen-7" data-screen="7" aria-labelledby="letter-heading" hidden>
       <div class="screen-content letter-wrap">
-        <span class="chapter-tag">Chapter V · For You</span>
+        <span class="chapter-tag">Chapter VI · For You</span>
         <h2 class="sr-only" id="letter-heading">Birthday Letter for Ahana</h2>
 
         <article class="letter-card glass-card">
@@ -444,7 +569,7 @@
           </p>
 
           <div class="nav-row center-row">
-            <button type="button" class="ghost-btn" data-prev="5">← Back</button>
+            <button type="button" class="ghost-btn" data-prev="6">← Back</button>
             <button type="button" class="primary-btn" id="another-wish-btn">
               Make another 11:11 wish ✨
             </button>

@@ -39,7 +39,7 @@ Happy Birthday once again, Ahana.
 
 Keep smiling, keep exploring, and keep collecting beautiful memories.
 
-— Your friend, Babaji 😄`;
+— Your friend, Abhinav 😄`;
 
   // DOM References
   const screens = Array.from(document.querySelectorAll('.screen'));
